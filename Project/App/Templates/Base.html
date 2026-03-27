@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+{% load static %}
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tienda Mágica Gryffindor</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body class="gryffindor-theme">
+    <header class="encabezado">
+        <div class="header-content">
+            <h1 class="titulo-principal">⚡ Tienda Mágica Gryffindor ⚡</h1>
+            <p class="lema">Coraje, Honor y Magia</p>
+        </div>
+        
+        <nav class="menu">
+            <a href="{% url 'Inicio' %}" class="nav-link">Inicio</a>
+            <a href="{% url 'Productos' %}" class="nav-link">Productos</a>
+            <a href="{% url 'AgregarProducto' %}" class="nav-link btn-agregar">+ Agregar Producto</a>
+        </nav>
+    </header>
+
+    <main class="contenido-principal">
+        {% if messages %}
+            <div class="mensajes">
+                {% for message in messages %}
+                    <div class="alerta alerta-{{ message.tags }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        {% block contenido %}{% endblock %}
+    </main>
+
+    <footer class="pie-pagina">
+        <p>&copy; 1991 Tienda Mágica Gryffindor - Casa del Coraje y la Lealtad (¿Posta alguien lee estas cosas?)</p>
+    </footer>
+</body>
+
+</html>

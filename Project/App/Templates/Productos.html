@@ -1,0 +1,54 @@
+{% extends 'Base.html' %}
+
+{% block contenido %}
+<section class="seccion-productos">
+    <div class="encabezado-productos">
+        <h2>Catálogo de Productos Gryffindor</h2>
+        <p class="total-productos">Total de productos: {{ total_productos }}</p>
+    </div>
+
+    {% if tabla %}
+        <div class="tabla-contenedor">
+            <table class="tabla-productos">
+                <thead>
+                    <tr>
+                        <th>Código</th>
+                        <th>Nombre</th>
+                        <th>Descripción</th>
+                        <th>Categoría</th>
+                        <th>Precio (Galeones)</th>
+                        <th>Cantidad</th>
+                        <th>Fecha de Ingreso</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for producto in tabla %}
+                        <tr class="fila-producto">
+                            <td>{{ producto.Codigo }}</td>
+                            <td class="nombre-producto">{{ producto.Nombre }}</td>
+                            <td class="descripcion-producto">{{ producto.Descripcion }}</td>
+                            <td>
+                                <span class="badge-categoria">{{ producto.get_Categoria_display }}</span>
+                            </td>
+                            <td class="precio">⚡ {{ producto.Precio }}</td>
+                            <td class="cantidad">
+                                {% if producto.Cantidad > 0 %}
+                                    <span class="stock-disponible">{{ producto.Cantidad }}</span>
+                                {% else %}
+                                    <span class="sin-stock">Agotado</span>
+                                {% endif %}
+                            </td>
+                            <td class="fecha">{{ producto.FechaIngreso|date:"d/m/Y" }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <div class="sin-productos">
+            <p>No hay productos en la tienda aún.</p>
+            <a href="{% url 'AgregarProducto' %}" class="boton-principal">Agregar el primer producto</a>
+        </div>
+    {% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,91 @@
+{% extends 'Base.html' %}
+
+{% block contenido %}
+<section class="seccion-formulario">
+    <div class="contenedor-formulario">
+        <h2>Agregar Nuevo Producto</h2>
+        <p class="subtitulo">Completa el formulario para agregar un nuevo producto a la tienda mágica</p>
+
+        <form method="POST" class="formulario-productos">
+            {% csrf_token %}
+            
+            <div class="grupo-formulario">
+                <label for="{{ formulario.Nombre.id_for_label }}">{{ formulario.Nombre.label }}</label>
+                {{ formulario.Nombre }}
+                {% if formulario.Nombre.errors %}
+                    <ul class="errores">
+                        {% for error in formulario.Nombre.errors %}
+                            <li>{{ error }}</li>
+                        {% endfor %}
+                    </ul>
+                {% endif %}
+            </div>
+
+            <div class="grupo-formulario">
+                <label for="{{ formulario.Precio.id_for_label }}">{{ formulario.Precio.label }}</label>
+                {{ formulario.Precio }}
+                {% if formulario.Precio.errors %}
+                    <ul class="errores">
+                        {% for error in formulario.Precio.errors %}
+                            <li>{{ error }}</li>
+                        {% endfor %}
+                    </ul>
+                {% endif %}
+            </div>
+
+            <div class="grupo-formulario">
+                <label for="{{ formulario.Cantidad.id_for_label }}">{{ formulario.Cantidad.label }}</label>
+                {{ formulario.Cantidad }}
+                {% if formulario.Cantidad.errors %}
+                    <ul class="errores">
+                        {% for error in formulario.Cantidad.errors %}
+                            <li>{{ error }}</li>
+                        {% endfor %}
+                    </ul>
+                {% endif %}
+            </div>
+
+            <div class="grupo-formulario">
+                <label for="{{ formulario.Descripcion.id_for_label }}">{{ formulario.Descripcion.label }}</label>
+                {{ formulario.Descripcion }}
+                {% if formulario.Descripcion.errors %}
+                    <ul class="errores">
+                        {% for error in formulario.Descripcion.errors %}
+                            <li>{{ error }}</li>
+                        {% endfor %}
+                    </ul>
+                {% endif %}
+            </div>
+
+            <div class="grupo-formulario">
+                <label for="{{ formulario.Categoria.id_for_label }}">{{ formulario.Categoria.label }}</label>
+                {{ formulario.Categoria }}
+                {% if formulario.Categoria.errors %}
+                    <ul class="errores">
+                        {% for error in formulario.Categoria.errors %}
+                            <li>{{ error }}</li>
+                        {% endfor %}
+                    </ul>
+                {% endif %}
+            </div>
+
+            <div class="grupo-formulario">
+                <label for="{{ formulario.FechaIngreso.id_for_label }}">{{ formulario.FechaIngreso.label }}</label>
+                {{ formulario.FechaIngreso }}
+                {% if formulario.FechaIngreso.errors %}
+                    <ul class="errores">
+                        {% for error in formulario.FechaIngreso.errors %}
+                            <li>{{ error }}</li>
+                        {% endfor %}
+                    </ul>
+                {% endif %}
+            </div>
+
+            <div class="grupo-botones">
+                <button type="submit" class="boton-enviar">Guardar Producto</button>
+                <a href="{% url 'Productos' %}" class="boton-cancelar">Cancelar</a>
+            </div>
+        </form>
+    </div>
+</section>
+{% endblock %}

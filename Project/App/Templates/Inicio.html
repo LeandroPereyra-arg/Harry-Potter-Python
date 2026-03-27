@@ -1,0 +1,49 @@
+{% extends 'Base.html' %}
+
+{% block contenido %}
+<section class="seccion-inicio">
+    <div class="contenedor-bienvenida">
+        <h2>Bienvenido a Gryffindor</h2>
+        <p class="descripcion-casa">
+            La Casa del Coraje y la Lealtad. Aquí encontrarás los mejores productos mágicos para verdaderos Gryffindor. 
+            Desde túnicas de ceremonia hasta accesorios misteriosos, todo lo que necesitas para demostrar tu valentía.
+        </p>
+    </div>
+
+    <div class="estadisticas">
+        <div class="stat-card">
+            <h3>{{ total_productos }}</h3>
+            <p>Productos en Tienda</p>
+        </div>
+        <div class="stat-card">
+            <h3>{{ total_valor|floatformat:2 }}</h3>
+            <p>Valor Total (Galeones)</p>
+        </div>
+        <div class="stat-card">
+            <h3>5</h3>
+            <p>Categorías</p>
+        </div>
+    </div>
+
+    <div class="llamada-accion">
+        <h3>¿Listo para explorar?</h3>
+        <a href="{% url 'Productos' %}" class="boton-principal">Ver Productos</a>
+        <a href="{% url 'AgregarProducto' %}" class="boton-secundario">Agregar Nuevo Producto</a>
+    </div>
+
+    <div class="caracteristicas-gryffindor">
+        <div class="caracteristica">
+            <h4>⚡ Valentía</h4>
+            <p>Los productos de nuestra tienda reflejan el espíritu valiente de Gryffindor</p>
+        </div>
+        <div class="caracteristica">
+            <h4>🦁 Lealtad</h4>
+            <p>Comprometidos con la calidad y la satisfacción de nuestros clientes</p>
+        </div>
+        <div class="caracteristica">
+            <h4>✨ Magia</h4>
+            <p>Cada producto está imbuido con la auténtica magia del mundo mágico</p>
+        </div>
+    </div>
+</section>
+{% endblock %}
